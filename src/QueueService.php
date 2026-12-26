@@ -133,6 +133,12 @@ class QueueService
         }
 
         $payload = json_decode($row->payload, true) ?: [];
+        $exceptionText = (string) ($row->exception ?? '');
+
+        if (class_exists(\LaveroAdmin\Admin\Support\SensitiveDataRedactor::class)) {
+            $payload = \LaveroAdmin\Admin\Support\SensitiveDataRedactor::redactArray($payload);
+            $exceptionText = \LaveroAdmin\Admin\Support\SensitiveDataRedactor::redactString($exceptionText);
+        }
 
         return [
             'id'         => $row->id,
@@ -141,7 +147,7 @@ class QueueService
             'queue'      => $row->queue,
             'name'       => $payload['displayName'] ?? ($payload['job'] ?? 'Unknown Job'),
             'payload'    => json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-            'exception'  => $row->exception,
+            'exception'  => $exceptionText,
             'failed_at'  => $row->failed_at,
         ];
     }
