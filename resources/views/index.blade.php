@@ -90,7 +90,7 @@
             <li class="nav-item">
                 <a class="nav-link" data-bs-toggle="tab" href="#tab-batches" role="tab">
                     <i class="icon-cubes text-info me-1"></i> {{ trans('lavero-admin-queue-manager::queue.tab_batches') }}
-                    <span class="badge bg-light text-dark border ms-1">{{ $stats['batches'] }}</span>
+                    <span class="la-badge la-badge--neutral la-tabular ms-1">{{ $stats['batches'] }}</span>
                 </a>
             </li>
         </ul>
@@ -270,7 +270,7 @@
                                         @if($batch['failed_jobs'] > 0)
                                             <span class="badge bg-danger">{{ $batch['failed_jobs'] }}</span>
                                         @else
-                                            <span class="badge bg-light text-dark border">0</span>
+                                            <span class="la-badge la-badge--neutral la-tabular">0</span>
                                         @endif
                                     </td>
                                     <td class="small text-muted">{{ $batch['created_at'] }}</td>
