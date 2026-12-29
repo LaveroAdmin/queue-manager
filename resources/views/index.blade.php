@@ -71,20 +71,20 @@
 
 <!-- Main Card with Tabs -->
 <div class="card">
-    <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
+    <div class="card-header d-flex flex-wrap align-items-end justify-content-between gap-2">
         <ul class="nav nav-tabs card-header-tabs" role="tablist">
             <li class="nav-item">
                 <a class="nav-link active" data-bs-toggle="tab" href="#tab-failed" role="tab">
                     <i class="icon-times-circle text-danger me-1"></i> {{ trans('lavero-admin-queue-manager::queue.tab_failed') }}
                     @if($stats['failed'] > 0)
-                        <span class="badge bg-danger ms-1">{{ $stats['failed'] }}</span>
+                        <span class="la-badge la-badge--danger la-tabular">{{ $stats['failed'] }}</span>
                     @endif
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-bs-toggle="tab" href="#tab-pending" role="tab">
                     <i class="icon-clock text-primary me-1"></i> {{ trans('lavero-admin-queue-manager::queue.tab_pending') }}
-                    <span class="badge bg-secondary ms-1">{{ $stats['pending'] }}</span>
+                    <span class="la-badge la-badge--neutral la-tabular">{{ $stats['pending'] }}</span>
                 </a>
             </li>
             <li class="nav-item">
@@ -95,7 +95,7 @@
             </li>
         </ul>
 
-        <div class="d-flex flex-wrap align-items-center gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2 pb-2">
             @if($stats['failed'] > 0)
                 <select id="filter-failed-queue" class="form-select form-select-sm" style="width: auto;">
                     <option value="">All queues</option>
