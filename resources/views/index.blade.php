@@ -1,28 +1,20 @@
 <style>
     .queue-stat-card {
-        border-radius: 8px;
+        border-radius: var(--la-radius-lg, 10px);
         transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
     }
     .queue-stat-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-    .queue-stat-icon {
-        width: 48px;
-        height: 48px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 8px;
-        font-size: 22px;
+        transform: translateY(-1px);
+        box-shadow: var(--la-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.08));
     }
     .code-box {
-        background: #1e1e1e;
-        color: #d4d4d4;
-        font-family: Consolas, "Courier New", monospace;
-        font-size: 12.5px;
-        padding: 14px;
-        border-radius: 6px;
+        background: var(--la-console-bg, #0f172a);
+        color: #e2e8f0;
+        border: 1px solid var(--la-console-border, #1e293b);
+        font-family: var(--la-font-mono, Consolas, "Courier New", monospace);
+        font-size: 0.8rem;
+        padding: 14px 16px;
+        border-radius: var(--la-radius-md, 8px);
         max-height: 450px;
         overflow-y: auto;
         white-space: pre-wrap;
@@ -30,56 +22,48 @@
 </style>
 
 <!-- Metrics Row -->
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-3">
     <div class="col-sm-6 col-xl-3">
-        <div class="card queue-stat-card h-100">
-            <div class="card-body d-flex align-items-center">
-                <div class="queue-stat-icon bg-danger bg-opacity-10 text-danger me-3">
-                    <i class="icon-exclamation-triangle"></i>
-                </div>
-                <div>
-                    <h6 class="card-subtitle text-muted mb-1">{{ trans('lavero-admin-queue-manager::queue.failed_jobs') }}</h6>
-                    <h3 class="card-title mb-0 fw-bold text-danger">{{ $stats['failed'] }}</h3>
-                </div>
+        <div class="la-kpi la-kpi--row queue-stat-card">
+            <span class="la-kpi-icon la-kpi-icon--danger">
+                <i class="icon-exclamation-triangle"></i>
+            </span>
+            <div>
+                <div class="la-kpi__label">{{ trans('lavero-admin-queue-manager::queue.failed_jobs') }}</div>
+                <div class="la-kpi__value">{{ $stats['failed'] }}</div>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card queue-stat-card h-100">
-            <div class="card-body d-flex align-items-center">
-                <div class="queue-stat-icon bg-primary bg-opacity-10 text-primary me-3">
-                    <i class="icon-hourglass-half"></i>
-                </div>
-                <div>
-                    <h6 class="card-subtitle text-muted mb-1">{{ trans('lavero-admin-queue-manager::queue.pending_jobs') }}</h6>
-                    <h3 class="card-title mb-0 fw-bold">{{ $stats['pending'] }}</h3>
-                </div>
+        <div class="la-kpi la-kpi--row queue-stat-card">
+            <span class="la-kpi-icon la-kpi-icon--primary">
+                <i class="icon-hourglass-half"></i>
+            </span>
+            <div>
+                <div class="la-kpi__label">{{ trans('lavero-admin-queue-manager::queue.pending_jobs') }}</div>
+                <div class="la-kpi__value">{{ $stats['pending'] }}</div>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card queue-stat-card h-100">
-            <div class="card-body d-flex align-items-center">
-                <div class="queue-stat-icon bg-info bg-opacity-10 text-info me-3">
-                    <i class="icon-cubes"></i>
-                </div>
-                <div>
-                    <h6 class="card-subtitle text-muted mb-1">{{ trans('lavero-admin-queue-manager::queue.job_batches') }}</h6>
-                    <h3 class="card-title mb-0 fw-bold">{{ $stats['batches'] }}</h3>
-                </div>
+        <div class="la-kpi la-kpi--row queue-stat-card">
+            <span class="la-kpi-icon la-kpi-icon--info">
+                <i class="icon-cubes"></i>
+            </span>
+            <div>
+                <div class="la-kpi__label">{{ trans('lavero-admin-queue-manager::queue.job_batches') }}</div>
+                <div class="la-kpi__value">{{ $stats['batches'] }}</div>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card queue-stat-card h-100">
-            <div class="card-body d-flex align-items-center">
-                <div class="queue-stat-icon bg-success bg-opacity-10 text-success me-3">
-                    <i class="icon-cogs"></i>
-                </div>
-                <div>
-                    <h6 class="card-subtitle text-muted mb-1">{{ trans('lavero-admin-queue-manager::queue.driver') }}</h6>
-                    <h5 class="card-title mb-0 fw-bold font-monospace text-uppercase">{{ $stats['driver'] }}</h5>
-                </div>
+        <div class="la-kpi la-kpi--row queue-stat-card">
+            <span class="la-kpi-icon la-kpi-icon--success">
+                <i class="icon-cogs"></i>
+            </span>
+            <div>
+                <div class="la-kpi__label">{{ trans('lavero-admin-queue-manager::queue.driver') }}</div>
+                <div class="la-kpi__value font-monospace text-uppercase" style="font-size:1.25rem;">{{ $stats['driver'] }}</div>
             </div>
         </div>
     </div>
@@ -125,10 +109,10 @@
                 <button type="button" class="btn btn-sm btn-outline-danger d-none" id="btn-forget-selected">
                     <i class="icon-trash me-1"></i> Delete Selected
                 </button>
-                <button type="button" class="btn btn-sm btn-success" id="btn-retry-all">
+                <button type="button" class="btn btn-sm btn-soft-success" id="btn-retry-all">
                     <i class="icon-redo me-1"></i> {{ trans('lavero-admin-queue-manager::queue.retry_all') }}
                 </button>
-                <button type="button" class="btn btn-sm btn-danger" id="btn-flush-all">
+                <button type="button" class="btn btn-sm btn-soft-danger" id="btn-flush-all">
                     <i class="icon-trash me-1"></i> {{ trans('lavero-admin-queue-manager::queue.flush') }}
                 </button>
             @endif
@@ -136,7 +120,7 @@
                 <input class="form-check-input" type="checkbox" id="toggle-auto-refresh">
                 <label class="form-check-label small text-muted" for="toggle-auto-refresh">Auto (10s)</label>
             </div>
-            <button type="button" class="btn btn-sm btn-outline-warning" id="btn-restart-workers">
+            <button type="button" class="btn btn-sm btn-soft-warning" id="btn-restart-workers">
                 <i class="icon-sync-alt me-1"></i> {{ trans('lavero-admin-queue-manager::queue.restart_workers') }}
             </button>
             <button type="button" class="btn btn-sm btn-outline-secondary" onclick="admin.ajax.reload();" title="{{ trans('admin.refresh') }}">
