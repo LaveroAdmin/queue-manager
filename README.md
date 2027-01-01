@@ -21,6 +21,16 @@ php artisan admin:import queue-manager
 - **Worker Control**: Send restart signals to background worker processes (`queue:restart`).
 - **Batch Processing**: Track execution progress and error states for job batches.
 
+## Publishing
+
+Publish extension resources safely for customization:
+
+```bash
+php artisan admin:publish queue-manager
+php artisan vendor:publish --tag=lavero-admin-queue-manager-views
+php artisan vendor:publish --tag=lavero-admin-queue-manager-lang
+```
+
 ## License
 
 The MIT License (MIT).
